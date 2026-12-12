@@ -38,6 +38,31 @@ for(let programCounter = 0; programCounter < input.length; programCounter++) {
   distance += distancesMatrix[actualPosition][destination];
   actualPosition = destination;
 }
-
-// 6 * (num of r) + 6 * (num of v) - 1 + 6 * (num of b) - 1 + 6 * (num of g) - 1 + 6 * (num of y) - 1 + 6 * (num of o) - 1
 console.log(distance);
+
+// --- part 2
+
+let rearrengedDistance = 0;
+const wayPointCounter = new Map<string, number>();
+for(let programCounter = 0; programCounter < input.length; programCounter++) {
+  wayPointCounter.set(input[programCounter], (wayPointCounter.get(input[programCounter]) ?? 0) + 1);
+}
+
+let currentWayPoint = "r";
+wayPointCounter.get("r") && (rearrengedDistance += 6 * wayPointCounter.get("r")!);
+
+wayPointCounter.get("v") && (rearrengedDistance += distancesMatrix[toDestinationIndex(currentWayPoint)][toDestinationIndex("v")] + 6 * (wayPointCounter.get("v")! - 1));
+wayPointCounter.get("v") && (currentWayPoint = "v");
+
+wayPointCounter.get("b") && (rearrengedDistance += distancesMatrix[toDestinationIndex(currentWayPoint)][toDestinationIndex("b")] + 6 * (wayPointCounter.get("b")! - 1));
+wayPointCounter.get("b") && (currentWayPoint = "b");
+
+wayPointCounter.get("g") && (rearrengedDistance += distancesMatrix[toDestinationIndex(currentWayPoint)][toDestinationIndex("g")] + 6 * (wayPointCounter.get("g")! - 1));
+wayPointCounter.get("g") && (currentWayPoint = "g");
+
+wayPointCounter.get("y") && (rearrengedDistance += distancesMatrix[toDestinationIndex(currentWayPoint)][toDestinationIndex("y")] + 6 * (wayPointCounter.get("y")! - 1));
+wayPointCounter.get("y") && (currentWayPoint = "y");
+
+wayPointCounter.get("o") && (rearrengedDistance += distancesMatrix[toDestinationIndex(currentWayPoint)][toDestinationIndex("o")] + 6 * (wayPointCounter.get("o")! - 1));
+
+console.log(rearrengedDistance);
